@@ -1,0 +1,71 @@
+{% extends 'gestion/base.html' %}
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+
+<!-- CONTEXTO CLARO (Nielsen: visibilidad + correspondencia) -->
+<section class="bg-white border-bottom py-4 fade-soft">
+    <div class="container-fluid px-4">
+        <h1 class="h5 fw-semibold mb-1">
+            Sistema de Asignación de Aulas
+        </h1>
+        <p class="text-muted mb-0">
+            Plataforma institucional para la gestión de aulas universitarias.
+        </p>
+    </div>
+</section>
+
+<!-- INFORMACIÓN ORGANIZADA (Reducir carga cognitiva) -->
+<section class="container-fluid px-4 my-4">
+    <div class="row g-4">
+
+        <div class="col-md-4 fade-soft" style="animation-delay: 0.1s;">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h6 class="fw-semibold text-uppercase text-muted">
+                        Organización Académica
+                    </h6>
+                    <p class="mb-0">
+                        Gestión de facultades, carreras, ciclos y períodos académicos.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 fade-soft" style="animation-delay: 0.2s;">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h6 class="fw-semibold text-uppercase text-muted">
+                        Infraestructura
+                    </h6>
+                    <p class="mb-0">
+                        Administración de bloques, pisos y aulas universitarias.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 fade-soft" style="animation-delay: 0.3s;">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h6 class="fw-semibold text-uppercase text-muted">
+                        Asignación de Aulas
+                    </h6>
+                    <p class="mb-0">
+                        Control de horarios, disponibilidad y capacidad.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- UNA SOLA ACCIÓN CLARA (Control del usuario) -->
+    <div class="mt-5 fade-soft" style="animation-delay: 0.4s;">
+        <a href="/admin/" class="btn btn-primary">
+            Acceder al Panel Administrativo
+        </a>
+    </div>
+</section>
+
+{% endblock %}

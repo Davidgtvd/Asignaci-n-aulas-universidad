@@ -1,0 +1,174 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Sistema de Asignación de Aulas{% endblock %}</title>
+
+    <style>
+        :root {
+            /* ===== PALETA AZUL GRISÁCEA SUAVE ===== */
+            --bg-main: #f2f5f9;
+            --bg-header: #f8fafc;
+            --bg-sidebar: #e6edf5;
+            --bg-brand: #ffffff;
+            --bg-card: #ffffff;
+
+            --text-main: #1f2937;
+            --text-muted: #64748b;
+
+            --accent-soft: #e0e7ff;
+
+            --border-soft: #d1d9e6;
+            --shadow-soft: 0 8px 26px rgba(0,0,0,.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg-main);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ===== SIDEBAR ===== */
+        aside {
+            width: 450px; /* 🔥 MÁS ANCHA */
+            background: var(--bg-sidebar);
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--border-soft);
+        }
+
+        /* ===== BRAND ===== */
+        .brand {
+            height: 120px;
+            background: var(--bg-brand); /* 🤍 BLANCO LIMPIO */
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .brand img {
+            height: 78px; /* 🔥 LOGO MÁS GRANDE */
+        }
+
+        .brand span {
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.25;
+            color: var(--text-main);
+        }
+
+        /* ===== NAV ===== */
+        nav {
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        nav a {
+            padding: 14px 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 1rem;
+            transition: background .25s ease, transform .2s ease;
+        }
+
+        nav a:hover {
+            background: var(--accent-soft);
+            transform: translateX(4px);
+        }
+
+        /* ===== CONTENT ===== */
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            height: 120px;
+            background: var(--bg-header);
+            border-bottom: 1px solid var(--border-soft);
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.55rem;
+            font-weight: 600;
+        }
+
+        main {
+            padding: 48px 40px;
+            animation: fadeIn .6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            padding: 18px;
+            text-align: center;
+            font-size: .85rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+
+<aside>
+    <div class="brand">
+        <img src="{% static 'gestion/img/logo_universidad.png' %}" alt="Logo Universidad">
+        <span>
+            Sistema de<br>
+            Asignación de Aulas
+        </span>
+    </div>
+
+    <nav>
+        <a href="#">Inicio</a>
+        <a href="/admin/">Panel Administrativo</a>
+        <a href="#">Asignaciones</a>
+        <a href="#">Reportes</a>
+    </nav>
+</aside>
+
+<div class="content">
+    <header>
+        <h1>{% block header %}Panel Principal{% endblock %}</h1>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        © {{ now|date:"Y" }} Sistema de Asignación de Aulas · Uso institucional
+    </footer>
+</div>
+
+</body>
+</html>

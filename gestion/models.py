@@ -33,13 +33,18 @@ class Carrera(models.Model):
 # ==================================================
 # INFRAESTRUCTURA
 # ==================================================
-
 class Bloque(models.Model):
+    facultad = models.ForeignKey(
+        Facultad,
+        on_delete=models.CASCADE,
+        related_name="bloques",
+        verbose_name="Facultad"
+    )
     nombre = models.CharField(max_length=50, verbose_name="Nombre del Bloque")
     numero = models.IntegerField(verbose_name="Número de Bloque")
 
     def __str__(self):
-        return f"Bloque {self.numero} - {self.nombre}"
+        return f"{self.facultad.siglas} - Bloque {self.numero}"
 
 
 class Piso(models.Model):

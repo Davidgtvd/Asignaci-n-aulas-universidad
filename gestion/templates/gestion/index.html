@@ -1,71 +1,61 @@
-{% extends 'gestion/base.html' %}
+{% extends "gestion/base.html" %}
+
 {% block title %}Inicio{% endblock %}
+
+{% block header %}Inicio{% endblock %}
 
 {% block content %}
 
-<!-- CONTEXTO CLARO (Nielsen: visibilidad + correspondencia) -->
-<section class="bg-white border-bottom py-4 fade-soft">
-    <div class="container-fluid px-4">
-        <h1 class="h5 fw-semibold mb-1">
-            Sistema de Asignación de Aulas
-        </h1>
-        <p class="text-muted mb-0">
-            Plataforma institucional para la gestión de aulas universitarias.
-        </p>
-    </div>
+<section class="fade-soft">
+    <h2 style="margin-top:0;">Sistema de Asignación de Aulas</h2>
+    <p class="text-muted">
+        Plataforma institucional para la planificación y asignación de aulas universitarias.
+    </p>
 </section>
 
-<!-- INFORMACIÓN ORGANIZADA (Reducir carga cognitiva) -->
-<section class="container-fluid px-4 my-4">
-    <div class="row g-4">
+<section class="cards">
 
-        <div class="col-md-4 fade-soft" style="animation-delay: 0.1s;">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h6 class="fw-semibold text-uppercase text-muted">
-                        Organización Académica
-                    </h6>
-                    <p class="mb-0">
-                        Gestión de facultades, carreras, ciclos y períodos académicos.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4 fade-soft" style="animation-delay: 0.2s;">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h6 class="fw-semibold text-uppercase text-muted">
-                        Infraestructura
-                    </h6>
-                    <p class="mb-0">
-                        Administración de bloques, pisos y aulas universitarias.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4 fade-soft" style="animation-delay: 0.3s;">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <h6 class="fw-semibold text-uppercase text-muted">
-                        Asignación de Aulas
-                    </h6>
-                    <p class="mb-0">
-                        Control de horarios, disponibilidad y capacidad.
-                    </p>
-                </div>
-            </div>
-        </div>
-
+    <div class="card fade-soft" style="animation-delay:.1s;">
+        <h3>Períodos Académicos</h3>
+        <p>
+            Crear y administrar los períodos académicos institucionales.
+        </p>
+        <a href="{% url 'periodos' %}">Gestionar períodos →</a>
     </div>
 
-    <!-- UNA SOLA ACCIÓN CLARA (Control del usuario) -->
-    <div class="mt-5 fade-soft" style="animation-delay: 0.4s;">
-        <a href="/admin/" class="btn btn-primary">
-            Acceder al Panel Administrativo
-        </a>
+    <div class="card fade-soft" style="animation-delay:.2s;">
+        <h3>Paralelos</h3>
+        <p>
+            Gestión de paralelos por carrera, ciclo y período.
+        </p>
+        <a href="{% url 'paralelos' %}">Gestionar paralelos →</a>
     </div>
+
+    <div class="card fade-soft" style="animation-delay:.3s;">
+        <h3>Asignación de Aulas</h3>
+        <p>
+            Asignar aulas según horarios, disponibilidad y capacidad.
+        </p>
+        <a href="{% url 'asignar_aula' %}">Asignar aula →</a>
+    </div>
+
+</section>
+
+<section style="margin-top:48px;">
+    <p class="text-muted" style="margin-bottom:12px;">
+        Acceso administrativo:
+    </p>
+    <a href="/admin/"
+       style="
+        display:inline-block;
+        padding:10px 18px;
+        border-radius:8px;
+        background:#e0e7ff;
+        color:#1e293b;
+        font-weight:600;
+        text-decoration:none;">
+        Panel administrativo
+    </a>
 </section>
 
 {% endblock %}

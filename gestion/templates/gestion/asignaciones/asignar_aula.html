@@ -1,0 +1,73 @@
+{% extends "gestion/base.html" %}
+{% block title %}Asignar Aula{% endblock %}
+
+{% block content %}
+
+<h2>Asignación de Aula</h2>
+<p class="text-muted">Siga los pasos para realizar la asignación correctamente.</p>
+
+<form method="get" class="card p-4 mb-4">
+    <label>Carrera</label>
+    <select name="carrera" onchange="this.form.submit()" required>
+        <option value="">Seleccione</option>
+        {% for c in carreras %}
+            <option value="{{ c.id }}" {% if seleccion.carrera == c.id|stringformat:"s" %}selected{% endif %}>
+                {{ c.nombre }}
+            </option>
+        {% endfor %}
+    </select>
+
+    {% if ciclos %}
+        <label class="mt-3">Ciclo</label>
+        <select name="ciclo" onchange="this.form.submit()" required>
+            <option value="">Seleccione</option>
+            {% for c in ciclos %}
+                <option value="{{ c.id }}" {% if seleccion.ciclo == c.id|stringformat:"s" %}selected{% endif %}>
+                    Ciclo {{ c.numero }}
+                </option>
+            {% endfor %}
+        </select>
+    {% endif %}
+
+    {% if paralelos %}
+        <label class="mt-3">Paralelo</label>
+        <select name="paralelo" onchange="this.form.submit()" required>
+            <option value="">Seleccione</option>
+            {% for p in paralelos %}
+                <option value="{{ p.id }}" {% if seleccion.paralelo == p.id|stringformat:"s" %}selected{% endif %}>
+                    {{ p.letra }} - {{ p.periodo.nombre }}
+                </option>
+            {% endfor %}
+        </select>
+    {% endif %}
+</form>
+
+{% if aulas %}
+<form method="post" class="card p-4">
+    {% csrf_token %}
+
+    <label>Aula</label>
+    <select name="aula" required>
+        {% for a in aulas %}
+            <option value="{{ a.id }}">{{ a.codigo }} (Cap: {{ a.capacidad }})</option>
+        {% endfor %}
+    </select>
+
+    <label class="mt-3">Horario</label>
+    <select name="horario" required>
+        {% for h in horarios %}
+            <option value="{{ h.id }}">{{ h }}</option>
+        {% endfor %}
+    </select>
+
+    {% if error %}
+        <div class="alert alert-danger mt-3">{{ error }}</div>
+    {% endif %}
+
+    <button class="btn btn-primary mt-4">
+        Guardar Asignación
+    </button>
+</form>
+{% endif %}
+
+{% endblock %}

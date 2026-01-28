@@ -1,7 +1,8 @@
+from django.core.exceptions import ValidationError
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
 from gestion.forms import PeriodoAcademicoForm, AsignacionForm, ParaleloForm
-from gestion.models import PeriodoAcademico, Paralelo, Asignacion
+from gestion.models import PeriodoAcademico, Paralelo, Asignacion, Carrera, Ciclo, EstadoAula, HorarioAcademico, Aula
 
 
 def inicio(request):
@@ -65,29 +66,64 @@ def eliminar_paralelo(request, pk):
 
 #ASIGNAR--------------------------------
 def asignar_aula(request):
-    if request.method == 'POST':
-        form = AsignacionForm(request.POST)
-        if form.is_valid():
-            try:
-                form.save()
-                messages.success(request, "Aula asignada correctamente.")
-                return redirect('asignar_aula')
-            except Exception as e:
-                messages.error(request, str(e))
+    carreras = Carrera.objects.all()
+
+    carrera_id = request.GET.get("carrera")
+    ciclo_id = request.GET.get("ciclo")
+    paralelo_id = request.GET.get("paralelo")
+
+    ciclos = paralelos = aulas = horarios = []
+
+    if carrera_id:
+        ciclos = Ciclo.objects.filter(carrera_id=carrera_id)
+
+    if ciclo_id:
+        paralelos = Paralelo.objects.filter(ciclo_id=ciclo_id)
+
+    if paralelo_id:
+        paralelo = Paralelo.objects.get(id=paralelo_id)
+
+        aulas = Aula.objects.filter(
+            disponibilidades__periodo=paralelo.periodo,
+            disponibilidades__estado=EstadoAula.DISPONIBLE
+        ).distinct()
+
+        horarios = HorarioAcademico.objects.all()
+
+    if request.method == "POST":
+        aula_id = request.POST.get("aula")
+        horario_id = request.POST.get("horario")
+
+        try:
+            asignacion = Asignacion.objects.create(
+                aula_id=aula_id,
+                paralelo_id=paralelo_id,
+                horario_id=horario_id
+            )
+            return redirect("asignar_aula")
+
+        except ValidationError as e:
+            error = e.message
     else:
-        form = AsignacionForm()
+        error = None
 
-    asignaciones = Asignacion.objects.select_related(
-        'aula',
-        'paralelo__ciclo__carrera',
-        'horario'
+    return render(
+        request,
+        "gestion/asignaciones/asignar_aula.html",
+        {
+            "carreras": carreras,
+            "ciclos": ciclos,
+            "paralelos": paralelos,
+            "aulas": aulas,
+            "horarios": horarios,
+            "seleccion": {
+                "carrera": carrera_id,
+                "ciclo": ciclo_id,
+                "paralelo": paralelo_id,
+            },
+            "error": error,
+        }
     )
-
-    return render(request, 'gestion/asignaciones/asignar.html', {
-        'form': form,
-        'asignaciones': asignaciones
-    })
-
 
 
 #PERIODO ------------------------------------------------------

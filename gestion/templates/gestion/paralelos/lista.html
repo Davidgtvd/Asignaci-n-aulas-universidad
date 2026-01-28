@@ -1,64 +1,58 @@
 {% extends 'gestion/base.html' %}
-
 {% block header %}Gestión de Paralelos{% endblock %}
 
 {% block content %}
 
-<div class="card" style="box-shadow: var(--shadow-soft); border-radius: 14px;">
+<div class="card" style="box-shadow:var(--shadow-soft); border-radius:14px;">
     <div class="card-body">
 
-        <!-- ENCABEZADO -->
-        <div style="margin-bottom: 28px;">
-            <h2 style="margin: 0; font-size: 1.2rem; font-weight: 600;">
-                Paralelos Académicos
-            </h2>
-            <p style="margin: 6px 0 0; color: var(--text-muted); font-size: .95rem;">
-                Listado de paralelos asociados a ciclos y períodos académicos.
-            </p>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+            <div>
+                <h2 style="margin:0;">Paralelos</h2>
+                <p style="color:var(--text-muted); margin:4px 0 0;">
+                    Administración de paralelos académicos.
+                </p>
+            </div>
+
+            <a href="{% url 'crear_paralelo' %}" class="btn btn-primary">
+                + Nuevo Paralelo
+            </a>
         </div>
 
-        <!-- TABLA -->
-        <div style="overflow-x: auto;">
-            <table style="width: 100%; border-collapse: collapse; font-size: .95rem;">
-                <thead>
-                    <tr style="background: var(--bg-sidebar); text-align: left;">
-                        <th style="padding: 14px;">Facultad</th>
-                        <th style="padding: 14px;">Carrera</th>
-                        <th style="padding: 14px;">Ciclo</th>
-                        <th style="padding: 14px;">Paralelo</th>
-                        <th style="padding: 14px;">Período</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    {% for paralelo in paralelos %}
-                    <tr style="border-bottom: 1px solid var(--border-soft);">
-                        <td style="padding: 14px;">
-                            {{ paralelo.periodo.facultad.siglas }}
-                        </td>
-                        <td style="padding: 14px;">
-                            {{ paralelo.ciclo.carrera.nombre }}
-                        </td>
-                        <td style="padding: 14px;">
-                            {{ paralelo.ciclo.numero }}
-                        </td>
-                        <td style="padding: 14px; font-weight: 600;">
-                            {{ paralelo.letra }}
-                        </td>
-                        <td style="padding: 14px; color: var(--text-muted);">
-                            {{ paralelo.periodo.nombre }}
-                        </td>
-                    </tr>
-                    {% empty %}
-                    <tr>
-                        <td colspan="5" style="padding: 24px; text-align: center; color: var(--text-muted);">
-                            No existen paralelos registrados.
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
+        <table style="width:100%; border-collapse:collapse;">
+            <thead>
+                <tr style="background:var(--bg-sidebar);">
+                    <th style="padding:14px;">Carrera</th>
+                    <th style="padding:14px;">Ciclo</th>
+                    <th style="padding:14px;">Período</th>
+                    <th style="padding:14px;">Paralelo</th>
+                    <th style="padding:14px;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in paralelos %}
+                <tr style="border-bottom:1px solid var(--border-soft);">
+                    <td style="padding:14px;">{{ p.ciclo.carrera.nombre }}</td>
+                    <td style="padding:14px;">{{ p.ciclo.numero }}</td>
+                    <td style="padding:14px;">{{ p.periodo.nombre }}</td>
+                    <td style="padding:14px;">{{ p.letra }}</td>
+                    <td style="padding:14px;">
+                        <a href="{% url 'editar_paralelo' p.id %}">Editar</a> |
+                        <a href="{% url 'eliminar_paralelo' p.id %}"
+                           onclick="return confirm('¿Eliminar este paralelo?');">
+                           Eliminar
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" style="padding:24px; text-align:center; color:var(--text-muted);">
+                        No existen paralelos registrados.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
 
     </div>
 </div>

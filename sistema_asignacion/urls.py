@@ -16,6 +16,9 @@ urlpatterns = [
 
     #Paralelos-------------------------------------------------------------------------------
     path("paralelos/", views.gestionar_paralelos, name="paralelos"),
+    path('paralelos/nuevo/', views.crear_paralelo, name='crear_paralelo'),
+    path('paralelos/editar/<int:pk>/', views.editar_paralelo, name='editar_paralelo'),
+    path('paralelos/eliminar/<int:pk>/', views.eliminar_paralelo, name='eliminar_paralelo'),
 
     #Asignar---------------------------------------------------------------------------------
     path("asignar-aula/", views.asignar_aula, name="asignar_aula"),

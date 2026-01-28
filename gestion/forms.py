@@ -1,5 +1,5 @@
 from django import forms
-from .models import PeriodoAcademico, Asignacion
+from .models import PeriodoAcademico, Asignacion, Paralelo
 
 
 class PeriodoAcademicoForm(forms.ModelForm):
@@ -15,3 +15,8 @@ class AsignacionForm(forms.ModelForm):
     class Meta:
         model = Asignacion
         fields = ['aula', 'paralelo', 'horario']
+
+class ParaleloForm(forms.ModelForm):
+    class Meta:
+        model = Paralelo
+        fields = ['ciclo', 'periodo', 'letra']

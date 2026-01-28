@@ -1,6 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
-from gestion.forms import PeriodoAcademicoForm, AsignacionForm
+from gestion.forms import PeriodoAcademicoForm, AsignacionForm, ParaleloForm
 from gestion.models import PeriodoAcademico, Paralelo, Asignacion
 
 
@@ -8,15 +8,60 @@ def inicio(request):
     return render(request, 'gestion/index.html')
 
 #PARALELOS---------------
+# LISTAR
 def gestionar_paralelos(request):
     paralelos = Paralelo.objects.select_related(
         'ciclo__carrera',
-        'periodo__facultad'
+        'periodo'
     ).all()
 
     return render(request, 'gestion/paralelos/lista.html', {
         'paralelos': paralelos
     })
+
+
+# CREAR
+def crear_paralelo(request):
+    if request.method == 'POST':
+        form = ParaleloForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Paralelo creado correctamente.")
+            return redirect('paralelos')
+    else:
+        form = ParaleloForm()
+
+    return render(request, 'gestion/paralelos/form.html', {
+        'form': form,
+        'accion': 'Crear'
+    })
+
+
+# EDITAR
+def editar_paralelo(request, pk):
+    paralelo = get_object_or_404(Paralelo, pk=pk)
+
+    if request.method == 'POST':
+        form = ParaleloForm(request.POST, instance=paralelo)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Paralelo actualizado correctamente.")
+            return redirect('paralelos')
+    else:
+        form = ParaleloForm(instance=paralelo)
+
+    return render(request, 'gestion/paralelos/form.html', {
+        'form': form,
+        'accion': 'Editar'
+    })
+
+
+# ELIMINAR
+def eliminar_paralelo(request, pk):
+    paralelo = get_object_or_404(Paralelo, pk=pk)
+    paralelo.delete()
+    messages.success(request, "Paralelo eliminado.")
+    return redirect('paralelos')
 
 #ASIGNAR--------------------------------
 def asignar_aula(request):

@@ -1,12 +1,29 @@
 {% extends 'gestion/base.html' %}
+{% block header %}{{ accion }} Período Académico{% endblock %}
+
 {% block content %}
 
-<h2>{{ titulo }}</h2>
+<div class="card" style="max-width:600px; box-shadow:var(--shadow-soft); border-radius:14px;">
+    <div class="card-body">
 
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Guardar</button>
-</form>
+        <h2 style="margin-top:0;">{{ accion }} Período</h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div style="margin-top:20px;">
+                <button type="submit" class="btn btn-primary">
+                    {{ accion }}
+                </button>
+                <a href="{% url 'periodos' %}" style="margin-left:12px;">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+
+    </div>
+</div>
 
 {% endblock %}

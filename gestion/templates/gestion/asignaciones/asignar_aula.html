@@ -3,71 +3,103 @@
 
 {% block content %}
 
-<h2>Asignación de Aula</h2>
-<p class="text-muted">Siga los pasos para realizar la asignación correctamente.</p>
+<div class="card">
+    <h2 class="mb-1">Asignación de Aula</h2>
+    <p class="text-muted mb-4">
+        Seleccione la carrera, ciclo y paralelo para asignar un aula disponible.
+    </p>
 
-<form method="get" class="card p-4 mb-4">
-    <label>Carrera</label>
-    <select name="carrera" onchange="this.form.submit()" required>
-        <option value="">Seleccione</option>
-        {% for c in carreras %}
-            <option value="{{ c.id }}" {% if seleccion.carrera == c.id|stringformat:"s" %}selected{% endif %}>
-                {{ c.nombre }}
-            </option>
+    <!-- MENSAJES DEL SISTEMA -->
+    {% if messages %}
+        {% for message in messages %}
+            <div style="padding: 15px; margin-bottom: 20px; border-radius: 8px; 
+                {% if message.tags == 'success' %} background: #dcfce7; color: #166534; 
+                {% else %} background: #fee2e2; color: #991b1b; {% endif %}">
+                {{ message }}
+            </div>
         {% endfor %}
-    </select>
-
-    {% if ciclos %}
-        <label class="mt-3">Ciclo</label>
-        <select name="ciclo" onchange="this.form.submit()" required>
-            <option value="">Seleccione</option>
-            {% for c in ciclos %}
-                <option value="{{ c.id }}" {% if seleccion.ciclo == c.id|stringformat:"s" %}selected{% endif %}>
-                    Ciclo {{ c.numero }}
-                </option>
-            {% endfor %}
-        </select>
     {% endif %}
 
-    {% if paralelos %}
-        <label class="mt-3">Paralelo</label>
-        <select name="paralelo" onchange="this.form.submit()" required>
-            <option value="">Seleccione</option>
-            {% for p in paralelos %}
-                <option value="{{ p.id }}" {% if seleccion.paralelo == p.id|stringformat:"s" %}selected{% endif %}>
-                    {{ p.letra }} - {{ p.periodo.nombre }}
-                </option>
-            {% endfor %}
-        </select>
+    <!-- PASO 1: SELECCIÓN ACADÉMICA -->
+    <form method="get" style="margin-bottom: 30px; padding: 20px; border: 1px solid var(--border-soft); border-radius: 12px;">
+        <h6 style="text-transform: uppercase; color: var(--text-muted); margin-bottom: 15px; font-size: 0.8rem;">
+            Paso 1 · Información Académica
+        </h6>
+
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; font-weight: 600; margin-bottom: 5px;">Carrera</label>
+            <select name="carrera" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border-soft);" onchange="this.form.submit()" required>
+                <option value="">Seleccione una carrera</option>
+                {% for c in carreras %}
+                    <option value="{{ c.id }}" {% if seleccion.carrera == c.id|stringformat:"s" %}selected{% endif %}>
+                        {{ c.nombre }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        {% if ciclos %}
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; font-weight: 600; margin-bottom: 5px;">Ciclo</label>
+            <select name="ciclo" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border-soft);" onchange="this.form.submit()" required>
+                <option value="">Seleccione un ciclo</option>
+                {% for c in ciclos %}
+                    <option value="{{ c.id }}" {% if seleccion.ciclo == c.id|stringformat:"s" %}selected{% endif %}>
+                        Ciclo {{ c.numero }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        {% endif %}
+
+        {% if paralelos %}
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; font-weight: 600; margin-bottom: 5px;">Paralelo</label>
+            <select name="paralelo" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border-soft);" onchange="this.form.submit()" required>
+                <option value="">Seleccione un paralelo</option>
+                {% for p in paralelos %}
+                    <option value="{{ p.id }}" {% if seleccion.paralelo == p.id|stringformat:"s" %}selected{% endif %}>
+                        {{ p.letra }} · {{ p.periodo.nombre }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        {% endif %}
+    </form>
+
+    <!-- PASO 2: ASIGNACIÓN -->
+    {% if aulas %}
+    <form method="post" style="padding: 20px; border: 1px solid var(--btn-primary-bg); border-radius: 12px; background: #f0f7ff;">
+        {% csrf_token %}
+        <h6 style="text-transform: uppercase; color: var(--btn-primary-bg); margin-bottom: 15px; font-size: 0.8rem;">
+            Paso 2 · Aula y Horario
+        </h6>
+
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; font-weight: 600; margin-bottom: 5px;">Aula disponible</label>
+            <select name="aula" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border-soft);" required>
+                {% for a in aulas %}
+                    <option value="{{ a.id }}">
+                        {{ a.codigo }} · Capacidad {{ a.capacidad }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; font-weight: 600; margin-bottom: 5px;">Horario</label>
+            <select name="horario" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border-soft);" required>
+                {% for h in horarios %}
+                    <option value="{{ h.id }}">{{ h }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div style="text-align: right;">
+            <button type="submit" class="btn btn-primary">Guardar Asignación</button>
+        </div>
+    </form>
     {% endif %}
-</form>
-
-{% if aulas %}
-<form method="post" class="card p-4">
-    {% csrf_token %}
-
-    <label>Aula</label>
-    <select name="aula" required>
-        {% for a in aulas %}
-            <option value="{{ a.id }}">{{ a.codigo }} (Cap: {{ a.capacidad }})</option>
-        {% endfor %}
-    </select>
-
-    <label class="mt-3">Horario</label>
-    <select name="horario" required>
-        {% for h in horarios %}
-            <option value="{{ h.id }}">{{ h }}</option>
-        {% endfor %}
-    </select>
-
-    {% if error %}
-        <div class="alert alert-danger mt-3">{{ error }}</div>
-    {% endif %}
-
-    <button class="btn btn-primary mt-4">
-        Guardar Asignación
-    </button>
-</form>
-{% endif %}
+</div>
 
 {% endblock %}

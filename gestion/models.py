@@ -199,25 +199,35 @@ class Asignacion(models.Model):
     horario = models.ForeignKey(HorarioAcademico, on_delete=models.CASCADE, verbose_name="Horario")
 
     def clean(self):
-        # Validar disponibilidad del aula en el periodo
+        # 1️⃣ Validar disponibilidad del aula en el período
         disponibilidad = DisponibilidadAula.objects.filter(
             aula=self.aula,
             periodo=self.paralelo.periodo
         ).first()
 
-        if not disponibilidad or disponibilidad.estado != EstadoAula.DISPONIBLE:
-            raise ValidationError("El aula no está disponible en este período académico.")
+        if not disponibilidad:
+            raise ValidationError(
+                "El aula no tiene un estado definido para este período académico."
+            )
 
-        # Validar cruce de horario
+        if disponibilidad.estado != EstadoAula.DISPONIBLE:
+            raise ValidationError(
+                "El aula no está disponible en este período académico."
+            )
+
+        # 2️⃣ Validar cruce de horario
         cruce = Asignacion.objects.filter(
             aula=self.aula,
-            horario=self.horario
+            horario=self.horario,
+            paralelo__periodo=self.paralelo.periodo
         ).exclude(id=self.id).exists()
 
         if cruce:
-            raise ValidationError("El aula ya está ocupada en este horario.")
+            raise ValidationError(
+                "El aula ya está ocupada en este horario."
+            )
 
-        # Validar capacidad
+        # 3️⃣ Validar capacidad
         if self.paralelo.ciclo.numero_estudiantes > self.aula.capacidad:
             raise ValidationError(
                 f"Capacidad insuficiente: Aula ({self.aula.capacidad}) - "
@@ -225,8 +235,25 @@ class Asignacion(models.Model):
             )
 
     def save(self, *args, **kwargs):
+        # Ejecutar validaciones
         self.full_clean()
         super().save(*args, **kwargs)
+
+        # 4️⃣ Actualizar estado del aula si ya ocupa ambas jornadas
+        asignaciones = Asignacion.objects.filter(
+            aula=self.aula,
+            paralelo__periodo=self.paralelo.periodo
+        )
+
+        jornadas_ocupadas = {
+            a.horario.jornada for a in asignaciones
+        }
+
+        if {'matutino', 'vespertino'}.issubset(jornadas_ocupadas):
+            DisponibilidadAula.objects.filter(
+                aula=self.aula,
+                periodo=self.paralelo.periodo
+            ).update(estado=EstadoAula.ASIGNADO)
 
     class Meta:
         verbose_name = "Asignación de Aula"
